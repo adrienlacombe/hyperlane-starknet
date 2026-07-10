@@ -6,7 +6,9 @@ use starknet::ContractAddress;
 use starknet::EthAddress;
 
 pub fn ETH_ADDRESS() -> ContractAddress {
-    0x049D36570D4e46f48e99674bd3fcc84644DdD6b96F7C741B1562B82f9e004dC7.try_into().unwrap()
+    // OIF fork: return Starknet STRK, not ETH. The production Starknet mailbox
+    // charges STRK for dispatch fees, so the router must approve/transfer STRK.
+    0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d.try_into().unwrap()
 }
 
 #[derive(Serde, Drop, Debug, PartialEq)]
